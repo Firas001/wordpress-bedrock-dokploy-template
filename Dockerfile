@@ -21,5 +21,7 @@ COPY --chown=www-data:www-data . /var/www/html
 
 RUN composer install --no-dev --optimize-autoloader --no-interaction
 
+RUN chown -R www-data:www-data /var/www/html
+
 ENTRYPOINT []
 CMD ["apache2-foreground"]
