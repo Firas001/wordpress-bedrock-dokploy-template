@@ -4,8 +4,14 @@ RUN apt-get update && apt-get install -y \
     git \
     unzip \
     zip \
+    curl \
+    less \
     default-mysql-client \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+RUN curl -O https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar \
+    && chmod +x wp-cli.phar \
+    && mv wp-cli.phar /usr/local/bin/wp
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
